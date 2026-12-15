@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | BrewCrew Coffee</title>
+    <meta name="description" content="Search, filter and rate BrewCrew drinks and pastries, add them to your cart and explore the coffee guide.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem("theme"); } catch (e) { }
+            if (theme !== "dark" && theme !== "light") {
+                theme = "light";
+                if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    theme = "dark";
+                }
+            }
+            document.documentElement.setAttribute("data-bs-theme", theme);
+        })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="index.html"><span class="icon brand-icon" data-icon="coffee" aria-hidden="true"></span>BrewCrew</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="menu.html">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html"><span class="icon" data-icon="cart" aria-hidden="true"></span> Cart <span class="badge cart-badge" id="cart-count">0</span></a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center gap-2 py-2 py-lg-0" id="nav-auth">
+                            <a class="nav-link py-0" href="login.html">Log in</a>
+                            <a class="btn btn-sm btn-primary" href="signup.html">Sign up</a>
+                        </li>
+                        <li class="nav-item py-2 py-lg-0">
+                            <button type="button" id="theme-btn" class="theme-switch" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="theme-track"><span class="theme-thumb"><span class="icon" data-icon="sun" aria-hidden="true"></span></span></span><span class="theme-label">Dark mode</span></button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-8">
+                        <h1>Our menu</h1>
+                        <p class="lead mb-0">Coffee, tea, pastries and combos. Search, filter, rate your favourites and add them to your cart.</p>
+                    </div>
+                    <div class="col-md-4 d-none d-md-block">
+                        <img class="header-img" src="images/menu-hero.jpg" width="547" height="365" alt="A croissant and a cup of cappuccino on a table">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section" id="menu-top">
+            <div class="card p-3 p-md-4 mb-4">
+                <form id="menu-search-form" role="search" novalidate>
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-8">
+                            <label for="menu-search" class="form-label"><span class="icon" data-icon="search" aria-hidden="true"></span> Search the menu</label>
+                            <input type="search" id="menu-search" class="form-control" placeholder="Try: latte, matcha, croissant..." autocomplete="off">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="menu-sort" class="form-label">Sort by</label>
+                            <select id="menu-sort" class="form-select">
+                                <option value="default">Featured order</option>
+                                <option value="price-asc">Price: low to high</option>
+                                <option value="price-desc">Price: high to low</option>
+                                <option value="rating">Highest rated</option>
+                                <option value="name">Name: A to Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="d-flex flex-wrap gap-2 mt-3" role="group" aria-label="Filter by category" id="category-buttons">
+                    <button type="button" class="chip" data-category="all">All</button>
+                    <button type="button" class="chip" data-category="Coffee">Coffee</button>
+                    <button type="button" class="chip" data-category="Tea">Tea</button>
+                    <button type="button" class="chip" data-category="Pastries">Pastries</button>
+                    <button type="button" class="chip" data-category="Combos">Combos</button>
+                </div>
+
+                <div id="recent-box" class="mt-3" hidden>
+                    <span class="small text-body-secondary">Recent searches:</span>
+                    <span id="recent-list"></span>
+                    <button type="button" id="clear-history-btn" class="btn btn-link btn-sm p-0 ms-2">Clear history</button>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                    <p id="menu-count" class="mb-0 small text-body-secondary" role="status"></p>
+                    <button type="button" id="reset-filters-btn" class="btn btn-outline-secondary btn-sm">Reset filters</button>
+                </div>
+            </div>
+
+            <div id="menu-empty" class="card p-4 text-center" hidden>
+                <h2 class="h5">Nothing found</h2>
+                <p class="mb-0">We could not find anything for this search. Try another word or reset the filters.</p>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="menu-grid"></div>
+        </section>
+
+        <section class="container section">
+            <h2 class="section-title">Coffee guide</h2>
+            <p>Not sure what a flat white or a macchiato is? Browse popular coffee drinks and their ingredients, loaded live from the free Sample APIs coffee service.</p>
+
+            <div class="card p-3 p-md-4 mb-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <label for="guide-search" class="form-label">Search the guide</label>
+                        <input type="search" id="guide-search" class="form-control" placeholder="Drink or ingredient, e.g. milk" autocomplete="off">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex flex-wrap gap-2" role="group" aria-label="Drink temperature">
+                            <button type="button" class="chip" data-type="hot">Hot drinks</button>
+                            <button type="button" class="chip" data-type="iced">Iced drinks</button>
+                        </div>
+                    </div>
+                </div>
+                <p id="guide-status" class="mt-3 mb-0 small text-body-secondary" role="status"></p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="guide-grid"></div>
+            <div class="text-center mt-4 d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" id="guide-more-btn" class="btn btn-outline-primary" hidden>Show more drinks</button>
+                <button type="button" id="guide-retry-btn" class="btn btn-primary" hidden>Try again</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-3">
+                <div class="col-md-6">
+                    <p class="footer-brand">BrewCrew Coffee</p>
+                    <p class="mb-0">A student-run coffee corner at Astana IT University Campus.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1"><a href="menu.html">Menu</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Contact</a></p>
+                    <p class="mb-0">&copy; 2026 BrewCrew Coffee Team: Nurali Kalmakhanbet, Zhumak Zhalgas, Batyrkhan Kanapiya</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/menu-data.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/guide.js"></script>
+</body>
+</html>
